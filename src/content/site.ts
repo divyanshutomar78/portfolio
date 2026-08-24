@@ -187,7 +187,7 @@ export const site = {
       description:
         "Metaminds is up next. I'll add the real writeup, dates, and project shots here.",
       tags: "Website Design / Icons / UI / Dashboards",
-      dates: "",
+      dates: "May 2023 – Jan 2024",
       media: [
         { type: "image", src: "/projects/metaminds/aside.png" },
         { type: "image", src: "/projects/metaminds/central-hq.png" },

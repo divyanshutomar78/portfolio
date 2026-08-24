@@ -26,6 +26,10 @@ export function useBackgroundMusic() {
   return useContext(BackgroundMusicContext);
 }
 
+function wantsMusicOn() {
+  return localStorage.getItem(STORAGE_KEY) !== "off";
+}
+
 export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -42,15 +46,45 @@ export function BackgroundMusicProvider({ children }: { children: ReactNode }) {
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
 
-    const preferred = localStorage.getItem(STORAGE_KEY) === "on";
-    if (preferred) {
-      void audio.play().catch(() => {
-        // Browsers block unmuted autoplay until a user gesture.
-        setPlaying(false);
-      });
+    let unlockListeners: Array<keyof WindowEventMap> = [];
+
+    const removeUnlock = () => {
+      for (const type of unlockListeners) {
+        window.removeEventListener(type, tryStart, true);
+      }
+      unlockListeners = [];
+    };
+
+    const tryStart = () => {
+      if (!wantsMusicOn() || !audio.paused) {
+        removeUnlock();
+        return;
+      }
+      void audio
+        .play()
+        .then(() => {
+          localStorage.setItem(STORAGE_KEY, "on");
+          removeUnlock();
+        })
+        .catch(() => {
+          // Still blocked — keep unlock listeners.
+        });
+    };
+
+    const armUnlock = () => {
+      unlockListeners = ["pointerdown", "keydown", "touchstart"];
+      for (const type of unlockListeners) {
+        window.addEventListener(type, tryStart, true);
+      }
+    };
+
+    if (wantsMusicOn()) {
+      localStorage.setItem(STORAGE_KEY, "on");
+      void audio.play().then(removeUnlock).catch(armUnlock);
     }
 
     return () => {
+      removeUnlock();
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
       audio.pause();
