@@ -1,22 +1,22 @@
 @font-face {
-  font-family: Ryry;
-  src: url("/fonts/ryry-Bold.woff2") format("woff2");
+  font-family: PortfolioDisplay;
+  src: url("/fonts/display-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Ryry;
-  src: url("/fonts/ryry-Regular.woff2") format("woff2");
+  font-family: PortfolioDisplay;
+  src: url("/fonts/display-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: Ryry;
-  src: url("/fonts/ryry-Light.woff2") format("woff2");
+  font-family: PortfolioDisplay;
+  src: url("/fonts/display-Light.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -215,7 +215,7 @@ button.nav-music svg {
   z-index: 10;
   max-width: none;
   padding: 0;
-  font-family: Ryry, Inter, sans-serif;
+  font-family: PortfolioDisplay, Inter, sans-serif;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
@@ -1303,7 +1303,7 @@ button.nav-music svg {
 .hand-sign {
   display: inline-block;
   margin-top: 1.5em;
-  font-family: Ryry, Inter, sans-serif;
+  font-family: PortfolioDisplay, Inter, sans-serif;
   font-size: 24px;
   font-weight: 300;
 }
