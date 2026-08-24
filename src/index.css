@@ -1,6 +1,6 @@
 @font-face {
   font-family: Ryry;
-  src: url("https://cdn.prod.website-files.com/57cfb23b904ea6421ee1b8ea/5fb619166508bddb9f2a67be_ryry-Bold.woff2") format("woff2");
+  src: url("/fonts/ryry-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: Ryry;
-  src: url("https://cdn.prod.website-files.com/57cfb23b904ea6421ee1b8ea/5fb61916abd98c2aca887a4c_ryry-Regular.woff2") format("woff2");
+  src: url("/fonts/ryry-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: Ryry;
-  src: url("https://cdn.prod.website-files.com/57cfb23b904ea6421ee1b8ea/5fb61916714d85d5c0544d98_ryry-Light.woff2") format("woff2");
+  src: url("/fonts/ryry-Light.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: Suisseintl;
-  src: url("https://cdn.prod.website-files.com/57cfb23b904ea6421ee1b8ea/60565a1b4dfc7f32907f9760_SuisseIntl-Book-WebS.woff2") format("woff2");
+  src: url("/fonts/SuisseIntl-Book.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -141,6 +141,20 @@ video {
 
 .nav-link:hover {
   color: #ff7519;
+}
+
+button.nav-music {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  gap: 6px;
+}
+
+button.nav-music svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .hero {

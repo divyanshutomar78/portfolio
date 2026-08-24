@@ -1,6 +1,6 @@
 # Portfolio
 
-Visual template matching [ryry.io](https://ryry.io/). All text, links, and image paths live in one file so you can swap them later.
+Personal portfolio site for Divyanshu Tomar.
 
 ## Edit content
 
